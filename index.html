@@ -50,6 +50,7 @@ async function getSlots(){let net=null;try{const c=new AbortController();const t
  try{const K=await get('key.json');return{slots:K.slots||[K],net:false}}catch(e){return{slots:[],net:false}}}
 (async()=>{$('st').textContent='> łączę…';const SL=await getSlots();const K={slots:SL.slots};$('st').textContent='> dostęp zastrzeżony';
  if(!SL.slots.length){$('st').textContent='> nie mogę pobrać kont — sprawdź internet';}
+ try{const ss=JSON.parse(sessionStorage.getItem('ERROR_sesja')||'null');if(ss&&ss.k&&ss.kto&&(SL.slots.some(x=>x.kto==ss.kto)||!SL.net)){$('st').textContent='> odszyfrowuję…';await openApp(b64(ss.k));return}}catch(e){}
  try{const s=JSON.parse(localStorage.getItem(RK)||'null');if(s&&s.exp>Date.now()&&(s.sk||s.v==2)){const mine=SL.slots.find(x=>x.kto==s.kto);if(mine&&mine.ct===s.ct||(!SL.net&&!mine&&!SL.slots.length)){$('st').textContent='> odszyfrowuję…';const u=await remOpen(s);sesja(u);await openApp(b64(u.k));return}localStorage.removeItem(RK);$('er').textContent=mine?'Hasło zostało zmienione. Zaloguj się nowym hasłem.':'Konto jest zablokowane albo nie istnieje.'}else if(s)localStorage.removeItem(RK)}catch(e){localStorage.removeItem(RK)}
  $('f').hidden=false;try{$('rm').checked=localStorage.getItem('ERROR_rm')==='1'}catch(_){}$('pw').focus();
  $('f').onsubmit=async ev=>{ev.preventDefault();$('er').textContent='';$('go').disabled=true;$('go').textContent='Sprawdzam…';
