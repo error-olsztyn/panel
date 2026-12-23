@@ -29,7 +29,7 @@ label.rm{display:flex;gap:8px;align-items:center;justify-content:center;color:#9
 <p class="ft">Panel jest zaszyfrowany. Bez hasła nie da się go odczytać.</p>
 </div>
 <script>
-(()=>{const GAS=localStorage.getItem('ERROR_panel_skrypt')||'https://script.google.com/macros/s/AKfycbwaFdj14L28Z6dA2MkWcbCscKzsHj7JWCZVydo2rvckjxybHbSasK2BLaC1jXYXDqphCw/exec',ZK='ERROR_panel_zamki',RK='ERROR_panel_klucz',DAYS=30,$=i=>document.getElementById(i),te=new TextEncoder(),td=new TextDecoder();
+(()=>{const GAS0='https://script.google.com/macros/s/AKfycbwaFdj14L28Z6dA2MkWcbCscKzsHj7JWCZVydo2rvckjxybHbSasK2BLaC1jXYXDqphCw/exec',GASu=localStorage.getItem('ERROR_panel_skrypt'),GAS=GASu&&(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(GASu)||/^http:\/\/localhost:\d+\/exec$/.test(GASu))?GASu:GAS0,ZK='ERROR_panel_zamki',RK='ERROR_panel_klucz',DAYS=30,$=i=>document.getElementById(i),te=new TextEncoder(),td=new TextDecoder();
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),u64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const get=async(p,t)=>{const r=await fetch(p+'?v='+Date.now(),{cache:'no-store'}).catch(()=>null)||await caches.match(p);if(!r||!r.ok)throw Error('brak '+p);return t?r.text():r.json()};
