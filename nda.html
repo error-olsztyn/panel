@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0a0b">
+<title>ERROR // NDA</title>
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#08080a;color:#eee;font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center;padding:28px 18px calc(40px + env(safe-area-inset-bottom));position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:-50%;pointer-events:none;z-index:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(3) infinite}
+@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 50% at 50% -10%,#3a1680 0%,transparent 70%),radial-gradient(50% 40% at 100% 110%,#5a0d1d 0%,transparent 70%)}
+.w{width:100%;max-width:520px;position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.top img{width:52px;height:52px;border-radius:14px}
+.lg{font:900 30px/1 "Arial Black",Inter,sans-serif;letter-spacing:.04em;position:relative;display:inline-block}
+.lg::before,.lg::after{content:attr(data-t);position:absolute;inset:0;opacity:.75}
+.lg::before{color:#ff1e3c;transform:translate(-2px,0);mix-blend-mode:screen;animation:g1 3.2s infinite steps(1)}
+.lg::after{color:#7a2cff;transform:translate(2px,0);mix-blend-mode:screen;animation:g2 3.2s infinite steps(1)}
+@keyframes g1{0%,90%{clip-path:inset(0 0 0 0)}92%{clip-path:inset(40% 0 30% 0);transform:translate(-5px,0)}94%{clip-path:inset(10% 0 70% 0);transform:translate(3px,0)}96%{clip-path:inset(70% 0 5% 0)}}
+@keyframes g2{0%,90%{clip-path:inset(0 0 0 0)}92%{clip-path:inset(60% 0 10% 0);transform:translate(5px,0)}94%{clip-path:inset(20% 0 50% 0);transform:translate(-3px,0)}96%{clip-path:inset(5% 0 80% 0)}}
+.sub{font:13px/1.4 "Space Mono",ui-monospace,monospace;color:#8a8a94;letter-spacing:.06em}
+h1{font-size:24px;line-height:1.2;margin:0 0 6px}
+p.lead{color:#a4a4ad;margin:0 0 22px}
+.steps{display:flex;gap:6px;margin:0 0 6px}.steps i{flex:1;height:4px;border-radius:4px;background:#24242b;overflow:hidden;position:relative}.steps i.on::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#7a2cff,#ff1e3c);animation:fill .4s ease}
+@keyframes fill{from{transform:translateX(-100%)}}
+.stl{display:flex;justify-content:space-between;font:12px "Space Mono",ui-monospace,monospace;letter-spacing:.08em;color:#8a8a94;margin-bottom:20px}
+.st{display:none;flex-direction:column;gap:14px;animation:in .3s ease}.st.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateX(14px)}}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:#7d7d86}
+input,textarea{font:16px Inter,system-ui,sans-serif;background:#121216cc;border:1px solid #2a2a31;border-radius:12px;color:#fff;padding:0 14px;height:52px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{height:auto;min-height:110px;padding:12px 14px;resize:vertical}
+input:focus,textarea:focus{border-color:#7a2cff;box-shadow:0 0 0 3px #7a2cff33}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+@media(max-width:440px){.row{grid-template-columns:1fr}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:52px;border-radius:12px;border:1px solid #2a2a31;background:#121216cc;color:#bbb;font:600 15px Inter,sans-serif;cursor:pointer;padding:6px}
+.seg button[aria-pressed=true]{background:#1d1430;border-color:#7a2cff;color:#fff;box-shadow:0 0 0 3px #7a2cff33}
+.chk{flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;color:#bbb;cursor:pointer;font-size:14px}
+.chk input{width:24px;height:24px;flex:0 0 24px;margin:1px 0 0;accent-color:#7a2cff}
+.chk a{color:#c9b8ff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nav{display:flex;gap:10px;margin-top:8px}
+.go{flex:1;height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,#7a2cff,#ff1e3c);color:#fff;font:800 17px Inter,sans-serif;letter-spacing:.02em;cursor:pointer}
+.go:disabled{opacity:.6}
+.bk{height:56px;padding:0 20px;border-radius:14px;border:1px solid #2a2a31;background:#121216;color:#ccc;font:600 15px Inter,sans-serif;cursor:pointer}
+.msg{min-height:1.4em;font-size:14px}.msg.bad{color:#ff7b8c}
+.info{font-size:12.5px;color:#8a8a94;background:#121216aa;border:1px solid #22222a;border-radius:12px;padding:10px 12px;line-height:1.5}
+.info a{color:#c9b8ff}
+.stop{display:none;text-align:center;padding:20px 6px}.stop.on{display:block;animation:in .3s ease}
+.done{display:none;text-align:center;padding:36px 6px}.done.on{display:block}
+.done .lg{font-size:22px}
+.done .big{font:900 40px/1.1 "Arial Black",Inter,sans-serif;margin:22px 0 10px;background:linear-gradient(135deg,#fff,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.done p{color:#a4a4ad;margin:0 0 6px}
+.term{white-space:pre-line;margin:22px auto 26px;max-width:380px;text-align:left;font:13px/1.7 "Space Mono",ui-monospace,monospace;color:#8f8;background:#0b120b;border:1px solid #1d2b1d;border-radius:12px;padding:12px 14px;min-height:96px}
+.ig{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:14px;background:linear-gradient(135deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4);color:#fff;font:800 16px Inter,sans-serif;text-decoration:none}
+.foot{margin-top:28px;font-size:12px;color:#6b6b74;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{color:#8a8a94}
+
+h1{font:800 26px/1.15 Inter,sans-serif;margin:0 0 8px}.lead{color:#a4a4ad;margin:0 0 18px}
+.doc{background:#f4f4f2;color:#141414;border-radius:16px;padding:22px 20px;font:15px/1.6 Inter,system-ui,sans-serif;margin-bottom:18px}
+.doc h2{font:800 20px/1.25 Inter,sans-serif;margin:0 0 14px}.doc h3{font:700 16px/1.3 Inter,sans-serif;margin:20px 0 6px}
+.doc p{margin:0 0 10px}.doc ol,.doc ul{margin:0 0 10px;padding-left:22px}.doc li{margin:0 0 6px}
+.pad{background:#fff;border-radius:14px;position:relative;touch-action:none;height:190px;box-shadow:inset 0 0 0 1px #d8d8dc}
+.pad canvas{width:100%;height:100%;display:block;border-radius:14px;cursor:crosshair}
+.pad .ln{position:absolute;left:18px;right:18px;bottom:44px;border-bottom:1.5px dashed #b9b9c0;pointer-events:none}
+.pad .ph{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:12px "Space Mono",monospace;color:#9a9aa3;pointer-events:none;letter-spacing:.08em}
+.pad .clr{position:absolute;top:8px;right:8px;border:0;background:#ececef;color:#333;border-radius:10px;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.ok{width:76px;height:76px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#7a2cff,#ff1e3c);display:flex;align-items:center;justify-content:center;font:900 38px Inter;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 22px;border-radius:14px;border:1px solid #2a2a31;background:#121216;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer;margin-top:18px}
+
+.lbl{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+#ld{color:#8a8a94;font:13px "Space Mono",monospace;padding:30px 0}
+#pr{display:none}
+@media print{body{background:#fff!important;color:#000;padding:0;display:block}body::before,body::after,.w{display:none!important}#pr{display:block;font:11pt/1.5 Arial,sans-serif;color:#000}#pr h2{font-size:16pt;margin:0 0 10pt}#pr h3{font-size:12pt;margin:12pt 0 4pt}#pr p,#pr li{margin:0 0 5pt}#pr .sg{margin-top:16pt;border-top:1px solid #000;padding-top:10pt;break-inside:avoid}#pr .sg img{height:70pt;display:block;margin:6pt 0}#pr table td{padding:2pt 12pt 2pt 0;vertical-align:top}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="top"><img src="icon-192.png" alt=""><div><div class="lg" data-t="ERROR">ERROR</div><div class="sub">&gt; DEKLARACJA POUFNOŚCI // NDA</div></div></div>
+ <div id="ld">&gt; sprawdzam link_</div>
+ <div id="bad" class="stop"><h1>Ups</h1><p class="lead" id="badt"></p><p class="info">Napisz do osoby, która wysłała Ci link, albo na Instagramie <a href="https://instagram.com/error_virus" rel="noopener">@error_virus</a>.</p></div>
+ <div id="fw" hidden>
+  <h1 id="hi">Cześć!</h1>
+  <p class="lead">Przeczytaj deklarację do końca. Na dole wpisz swoje dane i podpisz się palcem albo myszką.</p>
+  <div class="doc" id="doc"></div>
+  <form id="f" novalidate class="st on" style="display:flex">
+   <label>Imię i nazwisko<input id="sn" maxlength="80" autocomplete="name" placeholder="np. Jan Kowalski"></label>
+   <label>Data urodzenia<input id="dob" type="date" max=""></label>
+   <div class="lbl">Podpis<div class="pad" id="pad"><canvas id="cv"></canvas><div class="ln"></div><div class="ph" id="ph">PODPISZ SIĘ TUTAJ</div><button type="button" class="clr" id="clr">Wyczyść</button></div></div>
+   <label class="chk"><input type="checkbox" id="zg"> <span>Przeczytałem/am deklarację poufności i ją akceptuję. Mam ukończone 18 lat.</span></label>
+   <div class="msg" id="msg" aria-live="polite"></div>
+   <div class="nav"><button class="go" id="go" type="submit">Podpisuję</button></div>
+   <p class="info">Podpis zobaczy tylko ekipa ERROR. Zapisujemy imię i nazwisko, datę urodzenia, podpis i czas podpisania. Po podpisaniu możesz pobrać kopię jako PDF.</p>
+  </form>
+ </div>
+ <div id="dn" class="done"><div class="ok">✓</div><div class="big">Podpisane</div><p id="dnt"></p><button class="btn2" id="pdf" hidden>Pobierz kopię (PDF)</button></div>
+ <div class="foot"><span>ERROR // Olsztyn</span><a href="regulamin.html">Regulamin i prywatność</a></div>
+</div>
+<div id="pr"></div>
+<script>
+const GAS0='https://script.google.com/macros/s/AKfycbwaFdj14L28Z6dA2MkWcbCscKzsHj7JWCZVydo2rvckjxybHbSasK2BLaC1jXYXDqphCw/exec';
+let GAS=GAS0;try{const u=localStorage.getItem('ERROR_panel_skrypt');if(u&&/^http:\/\/localhost:\d+\/exec$/.test(u))GAS=u}catch(e){}
+const $=id=>document.getElementById(id),tok=(location.hash||'').slice(1).replace(/[^A-Za-z0-9]/g,'');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function md(t){let o='',l=null;const cl=()=>{if(l){o+='</'+l+'>';l=null}};for(const r of String(t).split('\n')){const x=r.trim();if(!x){cl();continue}let m;if(m=x.match(/^# (.*)/)){cl();o+='<h2>'+inl(m[1])+'</h2>'}else if(m=x.match(/^## (.*)/)){cl();o+='<h3>'+inl(m[1])+'</h3>'}else if(m=x.match(/^\d+\. (.*)/)){if(l!='ol'){cl();o+='<ol>';l='ol'}o+='<li>'+inl(m[1])+'</li>'}else if(m=x.match(/^- (.*)/)){if(l!='ul'){cl();o+='<ul>';l='ul'}o+='<li>'+inl(m[1])+'</li>'}else{cl();o+='<p>'+inl(x)+'</p>'}}cl();return o}
+const call=b=>fetch(GAS,{method:'POST',body:JSON.stringify(Object.assign({op:'nda',tok},b))}).then(r=>r.json());
+const show=id=>{['ld','bad','fw','dn'].forEach(k=>{const e=$(k);if(k=='fw')e.hidden=k!=id;else e.classList.toggle('on',k==id);if(k=='ld')e.style.display=k==id?'':'none'})};
+const bad=t=>{$('badt').textContent=t;show('bad')};
+const dpl=ts=>new Date(ts).toLocaleString('pl-PL',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+let TXT='';
+if(!tok||tok.length<20)bad('Ten link jest niepełny. Skopiuj go jeszcze raz w całości.');
+else call({}).then(r=>{if(!r.ok)return bad(r.err||'Ten link nie działa.');if(r.done){$('dnt').textContent='Ta deklaracja została już podpisana'+(r.ts?' '+dpl(r.ts):'')+'. Dzięki!';return show('dn')}TXT=r.txt||'';$('hi').textContent='Cześć'+(r.n?', '+r.n:'')+'!';$('doc').innerHTML=md(TXT);show('fw');fit()}).catch(()=>bad('Brak połączenia. Sprawdź internet i odśwież stronę.'));
+const t18=new Date();t18.setFullYear(t18.getFullYear()-18);$('dob').max=t18.toISOString().slice(0,10);$('dob').min='1940-01-01';
+/* podpis */
+const cv=$('cv'),cx=cv.getContext('2d');let drawn=0,last=null,dpr=1;
+function fit(){const b=cv.getBoundingClientRect();if(!b.width)return;dpr=Math.min(2,window.devicePixelRatio||1);const im=drawn?cv.toDataURL():null;cv.width=b.width*dpr;cv.height=b.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#0d0d26';if(im){const g=new Image();g.onload=()=>cx.drawImage(g,0,0,b.width,b.height);g.src=im}}
+addEventListener('resize',fit);
+const pt=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top,p:e.pressure&&e.pointerType=='pen'?e.pressure:.5}};
+cv.addEventListener('pointerdown',e=>{if(e.pointerType=='touch'&&e.width>40)return;cv.setPointerCapture(e.pointerId);last=pt(e);$('ph').style.opacity=0;e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!last)return;const p=pt(e);cx.lineWidth=1.4+p.p*2.6;cx.beginPath();cx.moveTo(last.x,last.y);cx.quadraticCurveTo(last.x,last.y,(last.x+p.x)/2,(last.y+p.y)/2);cx.lineTo(p.x,p.y);cx.stroke();drawn+=Math.hypot(p.x-last.x,p.y-last.y);last=p;e.preventDefault()});
+['pointerup','pointercancel','pointerleave'].forEach(k=>cv.addEventListener(k,()=>last=null));
+$('clr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);drawn=0;$('ph').style.opacity=1};
+function sigPng(){const o=document.createElement('canvas');o.width=500;o.height=170;o.getContext('2d').drawImage(cv,0,0,500,170);return o.toDataURL('image/png')}
+let SIG='',SN='',DOB='',TS=0;
+$('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('msg');m.className='msg bad';
+ const sn=$('sn').value.trim().replace(/\s+/g,' '),dob=$('dob').value;
+ if(sn.length<5||sn.indexOf(' ')<0)return m.textContent='Wpisz imię i nazwisko.';
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(dob))return m.textContent='Wpisz datę urodzenia.';
+ if(dob>$('dob').max)return m.textContent='Online podpisują tylko osoby pełnoletnie. Podpisz wersję papierową razem z rodzicem.';
+ if(drawn<60)return m.textContent='Złóż podpis w ramce.';
+ if(!$('zg').checked)return m.textContent='Zaznacz, że przeczytałeś/aś i akceptujesz deklarację.';
+ m.textContent='';const g=$('go');g.disabled=true;g.textContent='Zapisuję…';const sig=sigPng();
+ try{const r=await call({sign:true,sn,dob,sig,zg:true,ua:navigator.userAgent.slice(0,160)});if(!r.ok){m.textContent=r.err||'Nie udało się zapisać. Spróbuj jeszcze raz.';g.disabled=false;g.textContent='Podpisuję';return}
+  SIG=sig;SN=sn;DOB=dob;TS=r.ts||Date.now();$('dnt').textContent='Dzięki, '+sn.split(' ')[0]+'! Deklaracja jest zapisana u ekipy ERROR ('+dpl(TS)+').';$('pdf').hidden=false;show('dn');scrollTo(0,0)}
+ catch(x){m.textContent='Brak połączenia. Spróbuj jeszcze raz.';g.disabled=false;g.textContent='Podpisuję'}});
+$('pdf').onclick=()=>{$('pr').innerHTML=md(TXT)+`<div class="sg"><b>Podpisano elektronicznie</b><table><tr><td>Imię i nazwisko</td><td>${esc(SN)}</td></tr><tr><td>Data urodzenia</td><td>${esc(DOB.split('-').reverse().join('.'))}</td></tr><tr><td>Data i godzina</td><td>${esc(dpl(TS))}</td></tr></table><img src="${SIG}" alt="podpis"></div>`;setTimeout(()=>print(),60)};
+</script>
+</body>
+</html>
