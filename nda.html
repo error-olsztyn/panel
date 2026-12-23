@@ -78,6 +78,10 @@ h1{font:800 26px/1.15 Inter,sans-serif;margin:0 0 8px}.lead{color:#a4a4ad;margin
 .lbl{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 #ld{color:#8a8a94;font:13px "Space Mono",monospace;padding:30px 0}
 #pr{display:none}
+html.prv,html.prv body{background:#fff!important;color:#111;display:block;padding:0;min-height:0}html.prv body::before,html.prv body::after{display:none}
+.pdoc{max-width:720px;margin:0 auto;padding:24px 20px 60px;font:15px/1.6 Arial,Helvetica,sans-serif;color:#111}.pdoc h2{font-size:22px;margin:0 0 12px}.pdoc h3{font-size:16px;margin:18px 0 6px}.pdoc p,.pdoc li{margin:0 0 7px}.pdoc .sg{margin-top:22px;border-top:1px solid #111;padding-top:12px;break-inside:avoid}.pdoc .sg img{height:90px;display:block;margin:8px 0;background:#fff}.pdoc table td{padding:3px 14px 3px 0;vertical-align:top}
+.pbar{position:sticky;top:0;display:flex;gap:10px;justify-content:space-between;padding:12px 16px;background:#f2f2f4;border-bottom:1px solid #ddd}.pbar button{height:44px;padding:0 16px;border-radius:10px;border:1px solid #ccc;background:#fff;color:#111;font:600 15px Arial,sans-serif}.pbar #ppr{background:#111;color:#fff;border-color:#111}.ptip{max-width:720px;margin:10px auto 0;padding:0 20px;color:#666;font:13px Arial,sans-serif}
+@media print{.pbar,.ptip{display:none!important}.pdoc{padding:0;max-width:none;font-size:11pt}}
 @media print{body{background:#fff!important;color:#000;padding:0;display:block}body::before,body::after,.w{display:none!important}#pr{display:block;font:11pt/1.5 Arial,sans-serif;color:#000}#pr h2{font-size:16pt;margin:0 0 10pt}#pr h3{font-size:12pt;margin:12pt 0 4pt}#pr p,#pr li{margin:0 0 5pt}#pr .sg{margin-top:16pt;border-top:1px solid #000;padding-top:10pt;break-inside:avoid}#pr .sg img{height:70pt;display:block;margin:6pt 0}#pr table td{padding:2pt 12pt 2pt 0;vertical-align:top}}
 </style>
 </head>
@@ -123,10 +127,11 @@ const t18=new Date();t18.setFullYear(t18.getFullYear()-18);$('dob').max=t18.toIS
 const cv=$('cv'),cx=cv.getContext('2d');let drawn=0,last=null,dpr=1;
 function fit(){const b=cv.getBoundingClientRect();if(!b.width)return;dpr=Math.min(2,window.devicePixelRatio||1);const im=drawn?cv.toDataURL():null;cv.width=b.width*dpr;cv.height=b.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#0d0d26';if(im){const g=new Image();g.onload=()=>cx.drawImage(g,0,0,b.width,b.height);g.src=im}}
 addEventListener('resize',fit);
-const pt=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top,p:e.pressure&&e.pointerType=='pen'?e.pressure:.5}};
-cv.addEventListener('pointerdown',e=>{if(e.pointerType=='touch'&&e.width>40)return;cv.setPointerCapture(e.pointerId);last=pt(e);$('ph').style.opacity=0;e.preventDefault()});
-cv.addEventListener('pointermove',e=>{if(!last)return;const p=pt(e);cx.lineWidth=1.4+p.p*2.6;cx.beginPath();cx.moveTo(last.x,last.y);cx.quadraticCurveTo(last.x,last.y,(last.x+p.x)/2,(last.y+p.y)/2);cx.lineTo(p.x,p.y);cx.stroke();drawn+=Math.hypot(p.x-last.x,p.y-last.y);last=p;e.preventDefault()});
-['pointerup','pointercancel','pointerleave'].forEach(k=>cv.addEventListener(k,()=>last=null));
+const pt=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top,p:e.pressure&&e.pointerType=='pen'?e.pressure:.5}};let pid=null;
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+cv.addEventListener('pointerdown',e=>{if(last&&e.pointerType=='touch')return;try{cv.setPointerCapture(e.pointerId)}catch(x){}if(!cv.width)fit();pid=e.pointerId;last=pt(e);cx.beginPath();cx.arc(last.x,last.y,1.6,0,7);cx.fillStyle='#0d0d26';cx.fill();$('ph').style.opacity=0;e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!last||e.pointerId!==pid)return;const p=pt(e);cx.lineWidth=1.4+p.p*2.6;cx.beginPath();cx.moveTo(last.x,last.y);cx.quadraticCurveTo(last.x,last.y,(last.x+p.x)/2,(last.y+p.y)/2);cx.lineTo(p.x,p.y);cx.stroke();drawn+=Math.hypot(p.x-last.x,p.y-last.y);last=p;e.preventDefault()});
+['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,e=>{if(e.pointerId===pid){last=null;pid=null}}));
 $('clr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);drawn=0;$('ph').style.opacity=1};
 function sigPng(){const o=document.createElement('canvas');o.width=500;o.height=170;o.getContext('2d').drawImage(cv,0,0,500,170);return o.toDataURL('image/png')}
 let SIG='',SN='',DOB='',TS=0;
@@ -141,7 +146,9 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('msg');m
  try{const r=await call({sign:true,sn,dob,sig,zg:true,ua:navigator.userAgent.slice(0,160)});if(!r.ok){m.textContent=r.err||'Nie udało się zapisać. Spróbuj jeszcze raz.';g.disabled=false;g.textContent='Podpisuję';return}
   SIG=sig;SN=sn;DOB=dob;TS=r.ts||Date.now();$('dnt').textContent='Dzięki, '+sn.split(' ')[0]+'! Deklaracja jest zapisana u ekipy ERROR ('+dpl(TS)+').';$('pdf').hidden=false;show('dn');scrollTo(0,0)}
  catch(x){m.textContent='Brak połączenia. Spróbuj jeszcze raz.';g.disabled=false;g.textContent='Podpisuję'}});
-$('pdf').onclick=()=>{$('pr').innerHTML=md(TXT)+`<div class="sg"><b>Podpisano elektronicznie</b><table><tr><td>Imię i nazwisko</td><td>${esc(SN)}</td></tr><tr><td>Data urodzenia</td><td>${esc(DOB.split('-').reverse().join('.'))}</td></tr><tr><td>Data i godzina</td><td>${esc(dpl(TS))}</td></tr></table><img src="${SIG}" alt="podpis"></div>`;setTimeout(()=>print(),60)};
+$('pdf').onclick=()=>{const h=md(TXT)+`<div class="sg"><b>Podpisano elektronicznie</b><table><tr><td>Imię i nazwisko</td><td>${esc(SN)}</td></tr><tr><td>Data urodzenia</td><td>${esc(DOB.split('-').reverse().join('.'))}</td></tr><tr><td>Data i godzina</td><td>${esc(dpl(TS))}</td></tr></table><img src="${SIG}" alt="podpis"></div>`;
+ document.documentElement.className='prv';document.body.innerHTML=`<div class="pbar"><button id="pbk">← Wróć</button><button id="ppr">Zapisz jako PDF / drukuj</button></div><p class="ptip">Na telefonie: „Zapisz jako PDF / drukuj” → udostępnij → Zapisz w Plikach.</p><article class="pdoc">${h}</article>`;
+ document.getElementById('pbk').onclick=()=>location.reload();document.getElementById('ppr').onclick=()=>print();scrollTo(0,0);setTimeout(()=>print(),400)};
 </script>
 </body>
 </html>
