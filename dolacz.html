@@ -50,7 +50,7 @@ input:focus,textarea:focus{border-color:#7a2cff;box-shadow:0 0 0 3px #7a2cff33}
 </head>
 <body>
 <div class="w">
- <div class="top"><img src="icon-192.png" alt=""><div><div class="lg" data-t="ERROR">ERROR</div><div class="sub">&gt; SIEĆ AGENTÓW // REKRUTACJA<span class="test">TEST</span></div></div></div>
+ <div class="top"><img src="icon-192.png" alt=""><div><div class="lg" data-t="ERROR">ERROR</div><div class="sub">&gt; SIEĆ AGENTÓW // REKRUTACJA</div></div></div>
  <div id="fw">
  <h1>Chcesz zostać agentem ERROR?</h1>
  <p class="lead">Zostaw kilka informacji. Odezwiemy się na Instagramie. Zgłoszenie widzi tylko ekipa ERROR.</p>
@@ -75,7 +75,7 @@ input:focus,textarea:focus{border-color:#7a2cff;box-shadow:0 0 0 3px #7a2cff33}
 </div>
 <script>
 (()=>{const GAS0='https://script.google.com/macros/s/AKfycbwaFdj14L28Z6dA2MkWcbCscKzsHj7JWCZVydo2rvckjxybHbSasK2BLaC1jXYXDqphCw/exec';
-let GAS=GAS0;try{const u=localStorage.getItem('ERROR_panel_skrypt');if(u&&/^http:\/\/localhost:\d+\/exec$/.test(u))GAS=u}catch(e){}
+const T0=Date.now();let GAS=GAS0;try{const u=localStorage.getItem('ERROR_panel_skrypt');if(u&&/^http:\/\/localhost:\d+\/exec$/.test(u))GAS=u}catch(e){}
 const $=id=>document.getElementById(id),t0=Date.now();let ad='';
 $('ad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ad=b.dataset.v;[...$('ad').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
 const bad=(m,id)=>{$('msg').className='msg bad';$('msg').textContent=m;if(id)$(id).focus()};
@@ -87,7 +87,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
  if(!$('zg').checked)return bad('Zaznacz zgodę na kontakt.','zg');
  if(Date.now()-t0<3000)return bad('Chwilę… spróbuj jeszcze raz.');
  $('go').disabled=true;$('go').textContent='Wysyłam…';$('msg').textContent='';
- try{const r=await fetch(GAS,{method:'POST',body:JSON.stringify({op:'zgl',n,ig,sz:$('sz').value,kl:$('kl').value,ad,pol:$('pol').value,why:$('why').value,www:$('www').value,zg:true,test:true})});const j=await r.json();
+ try{const r=await fetch(GAS,{method:'POST',body:JSON.stringify({op:'zgl',n,ig,sz:$('sz').value,kl:$('kl').value,ad,pol:$('pol').value,why:$('why').value,www:$('www').value,ft:Date.now()-T0,zg:true})});const j=await r.json();
   if(!j.ok)throw Error(j.err||'Nie udało się wysłać.');
   $('fw').style.display='none';$('done').style.display='block';scrollTo(0,0)}
  catch(err){bad((err&&err.message&&!/fetch|network/i.test(err.message))?err.message:'Brak połączenia. Sprawdź internet i spróbuj jeszcze raz.');$('go').disabled=false;$('go').textContent='Wyślij zgłoszenie'}});
