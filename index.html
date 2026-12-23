@@ -39,7 +39,7 @@ label.rm{display:flex;gap:8px;align-items:center;justify-content:center;color:#9
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),u64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const get=async(p,t)=>{const r=await fetch(p+'?v='+Date.now(),{cache:'no-store'}).catch(()=>null)||await caches.match(p);if(!r||!r.ok)throw Error('brak '+p);return t?r.text():r.json()};
-async function openApp(raw){const A=await get('app.json');const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+async function openApp(raw){const A=await get('app.json');try{sessionStorage.setItem('ERROR_app_iv',A.iv)}catch(e){}const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
  const html=td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(A.iv)},k,b64(A.ct)));document.open();document.write(html);document.close()}
 async function unwrap1(pw,K){const base=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);
  const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);

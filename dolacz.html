@@ -9,43 +9,58 @@
 <link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#0a0a0b;color:#eee;font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;display:flex;justify-content:center;padding:28px 18px calc(40px + env(safe-area-inset-bottom))}
-.w{width:100%;max-width:520px}
-.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+html,body{margin:0;background:#08080a;color:#eee;font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center;padding:28px 18px calc(40px + env(safe-area-inset-bottom));position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:-50%;pointer-events:none;z-index:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(3) infinite}
+@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 50% at 50% -10%,#3a1680 0%,transparent 70%),radial-gradient(50% 40% at 100% 110%,#5a0d1d 0%,transparent 70%)}
+.w{width:100%;max-width:520px;position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
 .top img{width:52px;height:52px;border-radius:14px}
-.lg{font:900 28px/1 "Arial Black",Inter,sans-serif;letter-spacing:.04em;position:relative}
-.lg::before,.lg::after{content:attr(data-t);position:absolute;inset:0;opacity:.7}
-.lg::before{color:#ff1e3c;transform:translate(-2px,0);mix-blend-mode:screen;animation:g1 3s infinite steps(1)}
-.lg::after{color:#7a2cff;transform:translate(2px,0);mix-blend-mode:screen;animation:g2 3s infinite steps(1)}
-@keyframes g1{0%,92%{clip-path:inset(0 0 0 0)}94%{clip-path:inset(40% 0 30% 0);transform:translate(-4px,0)}96%{clip-path:inset(10% 0 70% 0)}}
-@keyframes g2{0%,92%{clip-path:inset(0 0 0 0)}94%{clip-path:inset(60% 0 10% 0);transform:translate(4px,0)}96%{clip-path:inset(20% 0 50% 0)}}
+.lg{font:900 30px/1 "Arial Black",Inter,sans-serif;letter-spacing:.04em;position:relative;display:inline-block}
+.lg::before,.lg::after{content:attr(data-t);position:absolute;inset:0;opacity:.75}
+.lg::before{color:#ff1e3c;transform:translate(-2px,0);mix-blend-mode:screen;animation:g1 3.2s infinite steps(1)}
+.lg::after{color:#7a2cff;transform:translate(2px,0);mix-blend-mode:screen;animation:g2 3.2s infinite steps(1)}
+@keyframes g1{0%,90%{clip-path:inset(0 0 0 0)}92%{clip-path:inset(40% 0 30% 0);transform:translate(-5px,0)}94%{clip-path:inset(10% 0 70% 0);transform:translate(3px,0)}96%{clip-path:inset(70% 0 5% 0)}}
+@keyframes g2{0%,90%{clip-path:inset(0 0 0 0)}92%{clip-path:inset(60% 0 10% 0);transform:translate(5px,0)}94%{clip-path:inset(20% 0 50% 0);transform:translate(-3px,0)}96%{clip-path:inset(5% 0 80% 0)}}
 .sub{font:13px/1.4 "Space Mono",ui-monospace,monospace;color:#8a8a94;letter-spacing:.06em}
-.test{display:inline-block;margin-left:8px;font:700 11px/1 Inter,sans-serif;background:#ffb454;color:#111;border-radius:6px;padding:3px 7px;vertical-align:middle}
-h1{font-size:22px;margin:0 0 6px}
+h1{font-size:24px;line-height:1.2;margin:0 0 6px}
 p.lead{color:#a4a4ad;margin:0 0 22px}
-form{display:flex;flex-direction:column;gap:14px}
+.steps{display:flex;gap:6px;margin:0 0 6px}.steps i{flex:1;height:4px;border-radius:4px;background:#24242b;overflow:hidden;position:relative}.steps i.on::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#7a2cff,#ff1e3c);animation:fill .4s ease}
+@keyframes fill{from{transform:translateX(-100%)}}
+.stl{display:flex;justify-content:space-between;font:12px "Space Mono",ui-monospace,monospace;letter-spacing:.08em;color:#8a8a94;margin-bottom:20px}
+.st{display:none;flex-direction:column;gap:14px;animation:in .3s ease}.st.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateX(14px)}}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 label small{font-weight:400;color:#7d7d86}
-input,textarea,select{font:16px Inter,system-ui,sans-serif;background:#121216;border:1px solid #2a2a31;border-radius:12px;color:#fff;padding:0 14px;height:50px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
-textarea{height:auto;min-height:96px;padding:12px 14px;resize:vertical}
+input,textarea{font:16px Inter,system-ui,sans-serif;background:#121216cc;border:1px solid #2a2a31;border-radius:12px;color:#fff;padding:0 14px;height:52px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{height:auto;min-height:110px;padding:12px 14px;resize:vertical}
 input:focus,textarea:focus{border-color:#7a2cff;box-shadow:0 0 0 3px #7a2cff33}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
 @media(max-width:440px){.row{grid-template-columns:1fr}}
-.seg{display:flex;gap:8px}
-.seg button{flex:1;height:48px;border-radius:12px;border:1px solid #2a2a31;background:#121216;color:#aaa;font:600 15px Inter,sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:#1d1430;border-color:#7a2cff;color:#fff}
-.chk{flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;color:#bbb;cursor:pointer}
-.chk input{width:24px;height:24px;flex:0 0 24px;margin:2px 0 0;accent-color:#7a2cff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:52px;border-radius:12px;border:1px solid #2a2a31;background:#121216cc;color:#bbb;font:600 15px Inter,sans-serif;cursor:pointer;padding:6px}
+.seg button[aria-pressed=true]{background:#1d1430;border-color:#7a2cff;color:#fff;box-shadow:0 0 0 3px #7a2cff33}
+.chk{flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;color:#bbb;cursor:pointer;font-size:14px}
+.chk input{width:24px;height:24px;flex:0 0 24px;margin:1px 0 0;accent-color:#7a2cff}
+.chk a{color:#c9b8ff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.go{height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,#7a2cff,#ff1e3c);color:#fff;font:800 17px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;margin-top:6px}
+.nav{display:flex;gap:10px;margin-top:8px}
+.go{flex:1;height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,#7a2cff,#ff1e3c);color:#fff;font:800 17px Inter,sans-serif;letter-spacing:.02em;cursor:pointer}
 .go:disabled{opacity:.6}
-.msg{min-height:1.4em;font-size:14px}
-.msg.bad{color:#ff7b8c}
-.done{display:none;text-align:center;padding:40px 10px}
-.done .big{font:900 26px/1.2 "Arial Black",Inter,sans-serif;margin:16px 0 8px}
-.done p{color:#a4a4ad}
-.foot{margin-top:26px;font-size:12px;color:#6b6b74;text-align:center}
+.bk{height:56px;padding:0 20px;border-radius:14px;border:1px solid #2a2a31;background:#121216;color:#ccc;font:600 15px Inter,sans-serif;cursor:pointer}
+.msg{min-height:1.4em;font-size:14px}.msg.bad{color:#ff7b8c}
+.info{font-size:12.5px;color:#8a8a94;background:#121216aa;border:1px solid #22222a;border-radius:12px;padding:10px 12px;line-height:1.5}
+.info a{color:#c9b8ff}
+.stop{display:none;text-align:center;padding:20px 6px}.stop.on{display:block;animation:in .3s ease}
+.done{display:none;text-align:center;padding:36px 6px}.done.on{display:block}
+.done .lg{font-size:22px}
+.done .big{font:900 40px/1.1 "Arial Black",Inter,sans-serif;margin:22px 0 10px;background:linear-gradient(135deg,#fff,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.done p{color:#a4a4ad;margin:0 0 6px}
+.term{white-space:pre-line;margin:22px auto 26px;max-width:380px;text-align:left;font:13px/1.7 "Space Mono",ui-monospace,monospace;color:#8f8;background:#0b120b;border:1px solid #1d2b1d;border-radius:12px;padding:12px 14px;min-height:96px}
+.ig{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:14px;background:linear-gradient(135deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4);color:#fff;font:800 16px Inter,sans-serif;text-decoration:none}
+.foot{margin-top:28px;font-size:12px;color:#6b6b74;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{color:#8a8a94}
 </style>
 </head>
 <body>
@@ -53,43 +68,64 @@ input:focus,textarea:focus{border-color:#7a2cff;box-shadow:0 0 0 3px #7a2cff33}
  <div class="top"><img src="icon-192.png" alt=""><div><div class="lg" data-t="ERROR">ERROR</div><div class="sub">&gt; SIEĆ AGENTÓW // REKRUTACJA</div></div></div>
  <div id="fw">
  <h1>Chcesz zostać agentem ERROR?</h1>
- <p class="lead">Zostaw kilka informacji. Odezwiemy się na Instagramie. Zgłoszenie widzi tylko ekipa ERROR.</p>
+ <p class="lead">Trzy krótkie kroki. Odezwiemy się na Instagramie.</p>
+ <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+ <div class="stl"><span id="stn">KROK 1/3</span><span id="stt">TY</span></div>
  <form id="f" novalidate>
-  <label>Imię<input id="n" maxlength="40" autocomplete="given-name" required placeholder="np. Kuba"></label>
-  <label>Instagram<input id="ig" maxlength="40" autocapitalize="off" autocomplete="off" required placeholder="@twoj_nick"></label>
-  <div class="row">
-   <label>Szkoła albo uczelnia <small>opcjonalnie</small><input id="sz" maxlength="80" placeholder="np. LO 2, Tech. nr 9, UWM"></label>
-   <label>Klasa / rok <small>opcjonalnie</small><input id="kl" maxlength="20" placeholder="np. 3B"></label>
+  <div class="st on" data-s="1">
+   <label>Imię<input id="n" maxlength="40" autocomplete="given-name" placeholder="np. Kuba"></label>
+   <label>Instagram<input id="ig" maxlength="40" autocapitalize="off" autocomplete="off" placeholder="@twoj_nick"></label>
+   <label>Ile masz lat?<div class="seg" id="age"><button type="button" data-v="18" aria-pressed="false">18 lub więcej</button><button type="button" data-v="16" aria-pressed="false">16–17</button><button type="button" data-v="15" aria-pressed="false">mniej niż 16</button></div></label>
   </div>
-  <label>Masz 18 lat?<div class="seg" id="ad"><button type="button" data-v="tak" aria-pressed="false">Tak</button><button type="button" data-v="nie" aria-pressed="false">Nie</button></div></label>
-  <label>Kto Cię polecił? <small>ksywka agenta, opcjonalnie</small><input id="pol" maxlength="40" placeholder="np. Maja"></label>
-  <label>Dlaczego chcesz być agentem? <small>krótko, opcjonalnie</small><textarea id="why" maxlength="400" placeholder="kilka słów o sobie"></textarea></label>
-  <div class="hp" aria-hidden="true"><label>Strona www<input id="www" tabindex="-1" autocomplete="off"></label></div>
-  <label class="chk"><input type="checkbox" id="zg"><span>Zgadzam się, żeby ekipa ERROR skontaktowała się ze mną na Instagramie w sprawie rekrutacji. Dane służą tylko do tego kontaktu.</span></label>
+  <div class="st" data-s="2">
+   <div class="row">
+    <label>Szkoła albo uczelnia <small>opcjonalnie</small><input id="sz" maxlength="80" placeholder="np. LO 2, Tech. nr 9, UWM"></label>
+    <label>Klasa / rok <small>opcjonalnie</small><input id="kl" maxlength="20" placeholder="np. 3B"></label>
+   </div>
+   <label>Kto Cię polecił? <small>ksywka agenta, opcjonalnie</small><input id="pol" maxlength="40" placeholder="np. Maja"></label>
+  </div>
+  <div class="st" data-s="3">
+   <label>Dlaczego chcesz być agentem? <small>krótko, opcjonalnie</small><textarea id="why" maxlength="400" placeholder="kilka słów o sobie"></textarea></label>
+   <div class="hp" aria-hidden="true"><label>Strona www<input id="www" tabindex="-1" autocomplete="off"></label></div>
+   <label class="chk"><input type="checkbox" id="zg"><span>Zgadzam się, żeby ekipa ERROR skontaktowała się ze mną na Instagramie w sprawie rekrutacji. Znam <a href="regulamin.html" target="_blank" rel="noopener">regulamin i informację o danych</a>.</span></label>
+   <div class="info">Dane z formularza (imię, nick, szkoła, odpowiedzi) widzi tylko ekipa ERROR i służą wyłącznie do rekrutacji. Usuwamy je po jej zakończeniu. Kontakt: <a href="https://instagram.com/error_virus" target="_blank" rel="noopener">@error_virus</a> albo error.exe.kontakt@gmail.com.</div>
+  </div>
   <div class="msg" id="msg" role="alert"></div>
-  <button class="go" id="go" type="submit">Wyślij zgłoszenie</button>
+  <div class="nav"><button class="bk" id="bk" type="button" hidden>Wstecz</button><button class="go" id="go" type="submit">Dalej</button></div>
  </form>
+ <div class="stop" id="stop"><div class="lg" data-t="&gt; DOSTĘP OD 16 LAT">&gt; DOSTĘP OD 16 LAT</div><p style="color:#a4a4ad;margin-top:16px">Agentem ERROR można zostać od 16 lat. Wróć, jak skończysz 16. Do tego czasu możesz nas obserwować.</p><p style="margin-top:20px"><a class="ig" href="https://instagram.com/error_virus" target="_blank" rel="noopener">Obserwuj @error_virus</a></p><p><button class="bk" id="stb" type="button" style="margin-top:14px">Wróć</button></p></div>
  </div>
- <div class="done" id="done"><div class="lg" data-t="&gt; ZGŁOSZENIE PRZYJĘTE">&gt; ZGŁOSZENIE PRZYJĘTE</div><p class="big">Dzięki!</p><p>Odezwiemy się na Instagramie. Nie musisz nic więcej robić.</p></div>
- <div class="foot">ERROR · Olsztyn</div>
+ <div class="done" id="done"><div class="lg" data-t="&gt; ZGŁOSZENIE PRZYJĘTE">&gt; ZGŁOSZENIE PRZYJĘTE</div><p class="big" id="dn">Dzięki!</p><div class="term" id="term"></div><p>Odezwiemy się na Instagramie. Żeby łatwiej było nam napisać, zaobserwuj nas:</p><p style="margin-top:18px"><a class="ig" href="https://instagram.com/error_virus" target="_blank" rel="noopener">Obserwuj @error_virus</a></p></div>
+ <div class="foot"><span>ERROR · Olsztyn</span><a href="regulamin.html" target="_blank" rel="noopener">Regulamin i dane</a></div>
 </div>
 <script>
 (()=>{const GAS0='https://script.google.com/macros/s/AKfycbwaFdj14L28Z6dA2MkWcbCscKzsHj7JWCZVydo2rvckjxybHbSasK2BLaC1jXYXDqphCw/exec';
 const T0=Date.now();let GAS=GAS0;try{const u=localStorage.getItem('ERROR_panel_skrypt');if(u&&/^http:\/\/localhost:\d+\/exec$/.test(u))GAS=u}catch(e){}
-const $=id=>document.getElementById(id),t0=Date.now();let ad='';
-$('ad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ad=b.dataset.v;[...$('ad').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const $=id=>document.getElementById(id);let age='',step=1;const TT=['TY','SZKOŁA','NA KONIEC'];
+$('age').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;age=b.dataset.v;[...$('age').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('msg').textContent=''});
 const bad=(m,id)=>{$('msg').className='msg bad';$('msg').textContent=m;if(id)$(id).focus()};
+function show(s){step=s;document.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',+x.dataset.s==s));document.querySelectorAll('.steps i').forEach((x,i)=>x.classList.toggle('on',i<s));$('stn').textContent='KROK '+s+'/3';$('stt').textContent=TT[s-1];$('bk').hidden=s==1;$('go').textContent=s==3?'Wyślij zgłoszenie':'Dalej';$('msg').textContent='';const f=document.querySelector('.st.on input,.st.on textarea');if(f&&matchMedia('(min-width:700px)').matches)f.focus()}
+$('bk').onclick=()=>show(step-1);
+$('stb').onclick=()=>{$('stop').classList.remove('on');$('f').style.display='';document.querySelector('.steps').style.display='';document.querySelector('.stl').style.display=''};
+function check1(){const n=$('n').value.trim(),ig=$('ig').value.trim().replace(/^@+/,'');
+ if(n.length<2){bad('Wpisz imię.','n');return false}
+ if(!/^[\w.]{2,30}$/.test(ig)){bad('Wpisz poprawny nick z Instagrama (litery, cyfry, kropka, podkreślnik).','ig');return false}
+ if(!age){bad('Zaznacz, ile masz lat.');return false}
+ if(age=='15'){$('f').style.display='none';document.querySelector('.steps').style.display='none';document.querySelector('.stl').style.display='none';$('stop').classList.add('on');return false}
+ return true}
+const typeT=(el,L)=>{let i=0;el.textContent='';const tick=()=>{if(i>=L.length)return;el.textContent+=L[i++]+'\n';setTimeout(tick,420)};tick()};
 $('f').addEventListener('submit',async e=>{e.preventDefault();
- const n=$('n').value.trim(),ig=$('ig').value.trim().replace(/^@+/,'');
- if(n.length<2)return bad('Wpisz imię.','n');
- if(!/^[\w.]{2,30}$/.test(ig))return bad('Wpisz poprawny nick z Instagrama (litery, cyfry, kropka, podkreślnik).','ig');
- if(!ad)return bad('Zaznacz, czy masz 18 lat.');
+ if(step==1){if(check1())show(2);return}
+ if(step==2){show(3);return}
+ if(!check1()){show(1);return}
  if(!$('zg').checked)return bad('Zaznacz zgodę na kontakt.','zg');
- if(Date.now()-t0<3000)return bad('Chwilę… spróbuj jeszcze raz.');
+ if(Date.now()-T0<4000)return bad('Chwilę… spróbuj jeszcze raz.');
+ const n=$('n').value.trim(),ig=$('ig').value.trim().replace(/^@+/,'');
  $('go').disabled=true;$('go').textContent='Wysyłam…';$('msg').textContent='';
- try{const r=await fetch(GAS,{method:'POST',body:JSON.stringify({op:'zgl',n,ig,sz:$('sz').value,kl:$('kl').value,ad,pol:$('pol').value,why:$('why').value,www:$('www').value,ft:Date.now()-T0,zg:true})});const j=await r.json();
+ try{const r=await fetch(GAS,{method:'POST',body:JSON.stringify({op:'zgl',n,ig,sz:$('sz').value,kl:$('kl').value,ad:age=='18'?'tak':'nie',pol:$('pol').value,why:(age=='16'?'[16–17 lat] ':'')+$('why').value,www:$('www').value,ft:Date.now()-T0,zg:true})});const j=await r.json();
   if(!j.ok)throw Error(j.err||'Nie udało się wysłać.');
-  $('fw').style.display='none';$('done').style.display='block';scrollTo(0,0)}
+  $('fw').style.display='none';$('done').classList.add('on');$('dn').textContent='Dzięki, '+n.split(' ')[0]+'!';scrollTo(0,0);
+  typeT($('term'),['> zgłoszenie @'+ig+' … zapisane','> weryfikacja … w toku','> status: KANDYDAT','> czekaj na wiadomość_'])}
  catch(err){bad((err&&err.message&&!/fetch|network/i.test(err.message))?err.message:'Brak połączenia. Sprawdź internet i spróbuj jeszcze raz.');$('go').disabled=false;$('go').textContent='Wyślij zgłoszenie'}});
 })();
 </script>
