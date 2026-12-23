@@ -24,7 +24,7 @@ label.rm{display:flex;gap:8px;align-items:center;justify-content:center;color:#9
 <img class="logo" src="icon-512.png" alt="">
 <h1>ERROR // PANEL</h1><p class="sub blink" id="st">&gt; dostęp zastrzeżony</p>
 <form id="f" hidden><input type="password" id="pw" autocomplete="current-password" placeholder="Hasło" autofocus required>
-<label class="rm"><input type="checkbox" id="rm" checked> Zapamiętaj na tym urządzeniu (30 dni)</label>
+<label class="rm"><input type="checkbox" id="rm"> Zapamiętaj na tym urządzeniu (30 dni)</label>
 <button id="go">Otwórz panel</button><p class="err" id="er"></p></form>
 <p class="ft">Panel jest zaszyfrowany. Bez hasła nie da się go odczytać.</p>
 </div>
@@ -40,16 +40,20 @@ async function unwrap1(pw,K){const base=await crypto.subtle.importKey('raw',te.e
  return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(K.iv)},kek,b64(K.ct))}
 async function unwrap(pw,K){const L=K.slots||[K];for(const sl of L){let raw;try{raw=new Uint8Array(await unwrap1(pw,sl))}catch(e){continue}
  if(raw.length===32)return{k:raw,kto:sl.kto||'',sk:'',ct:sl.ct};const o=JSON.parse(td.decode(raw));return{k:b64(o.k),kto:o.kto||sl.kto||'',sk:o.sk||'',ct:sl.ct}}throw Error('haslo')}
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('ERROR_dk',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+ dkGet=async(make)=>{const db=await idb();const g=await new Promise(ok=>{const q=db.transaction('k').objectStore('k').get('dk');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)});if(g||!make)return g;const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await new Promise(ok=>{const t=db.transaction('k','readwrite');t.objectStore('k').put(k,'dk');t.oncomplete=ok;t.onerror=ok});return k},
+ remSave=async u=>{const dk=await dkGet(true),iv=crypto.getRandomValues(new Uint8Array(12)),e=await crypto.subtle.encrypt({name:'AES-GCM',iv},dk,te.encode(JSON.stringify({k:typeof u.k=='string'?u.k:u64(u.k),sk:u.sk})));localStorage.setItem(RK,JSON.stringify({v:2,kto:u.kto,ct:u.ct,exp:u.exp||Date.now()+DAYS*864e5,iv:u64(iv),e:u64(e)}))},
+ remOpen=async s=>{if(s.v!=2){const u={k:s.k,sk:s.sk,kto:s.kto,ct:s.ct,exp:s.exp};await remSave(u).catch(()=>{});return u}const dk=await dkGet(false);if(!dk)throw Error('dk');const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(s.iv)},dk,b64(s.e))));return{k:o.k,sk:o.sk,kto:s.kto,ct:s.ct}};
 const sesja=u=>{try{sessionStorage.setItem('ERROR_sesja',JSON.stringify({kto:u.kto,sk:u.sk,k:typeof u.k=='string'?u.k:u64(u.k)}))}catch(e){}};
 async function getSlots(){let net=null;try{const c=new AbortController();const t=setTimeout(()=>c.abort(),7000);const r=await fetch(GAS+(GAS.includes('?')?'&':'?')+'slots=1&t='+Date.now(),{signal:c.signal});clearTimeout(t);const j=await r.json();if(j.ok&&Array.isArray(j.slots)&&j.slots.length){net=j.slots;localStorage.setItem(ZK,JSON.stringify(net))}}catch(e){}
  if(net)return{slots:net,net:true};try{const c=JSON.parse(localStorage.getItem(ZK)||'null');if(c&&c.length)return{slots:c,net:false}}catch(e){}
  try{const K=await get('key.json');return{slots:K.slots||[K],net:false}}catch(e){return{slots:[],net:false}}}
 (async()=>{$('st').textContent='> łączę…';const SL=await getSlots();const K={slots:SL.slots};$('st').textContent='> dostęp zastrzeżony';
  if(!SL.slots.length){$('st').textContent='> nie mogę pobrać kont — sprawdź internet';}
- try{const s=JSON.parse(localStorage.getItem(RK)||'null');if(s&&s.exp>Date.now()&&s.sk){const mine=SL.slots.find(x=>x.kto==s.kto);if(mine&&mine.ct===s.ct||(!SL.net&&!mine&&!SL.slots.length)){$('st').textContent='> odszyfrowuję…';sesja(s);await openApp(b64(s.k));return}localStorage.removeItem(RK);$('er').textContent=mine?'Hasło zostało zmienione. Zaloguj się nowym hasłem.':'Konto jest zablokowane albo nie istnieje.'}else if(s)localStorage.removeItem(RK)}catch(e){localStorage.removeItem(RK)}
- $('f').hidden=false;$('pw').focus();
+ try{const s=JSON.parse(localStorage.getItem(RK)||'null');if(s&&s.exp>Date.now()&&(s.sk||s.v==2)){const mine=SL.slots.find(x=>x.kto==s.kto);if(mine&&mine.ct===s.ct||(!SL.net&&!mine&&!SL.slots.length)){$('st').textContent='> odszyfrowuję…';const u=await remOpen(s);sesja(u);await openApp(b64(u.k));return}localStorage.removeItem(RK);$('er').textContent=mine?'Hasło zostało zmienione. Zaloguj się nowym hasłem.':'Konto jest zablokowane albo nie istnieje.'}else if(s)localStorage.removeItem(RK)}catch(e){localStorage.removeItem(RK)}
+ $('f').hidden=false;try{$('rm').checked=localStorage.getItem('ERROR_rm')==='1'}catch(_){}$('pw').focus();
  $('f').onsubmit=async ev=>{ev.preventDefault();$('er').textContent='';$('go').disabled=true;$('go').textContent='Sprawdzam…';
-  try{const u=await unwrap($('pw').value,K);if($('rm').checked)localStorage.setItem(RK,JSON.stringify({k:u64(u.k),kto:u.kto,sk:u.sk,ct:u.ct,exp:Date.now()+DAYS*864e5}));sesja(u);$('st').textContent='> dostęp przyznany'+(u.kto?': '+u.kto:'');await openApp(u.k)}
+  try{const u=await unwrap($('pw').value,K);try{localStorage.setItem('ERROR_rm',$('rm').checked?'1':'0')}catch(_){}if($('rm').checked)await remSave(u).catch(()=>{});else localStorage.removeItem(RK);sesja(u);$('st').textContent='> dostęp przyznany'+(u.kto?': '+u.kto:'');await openApp(u.k)}
   catch(e){$('er').textContent=/brak/.test(e.message)?'Nie mogę pobrać panelu. Sprawdź internet.':'Złe hasło.';$('go').disabled=false;$('go').textContent='Otwórz panel';$('pw').select()}}
 })()})();
 </script></body></html>
